@@ -81,7 +81,7 @@ This configuration file specifies a very small subset of all parameters that con
 - **relayhost**
   - The next-hop destination of non-local mail; overrides non-local domains in recipient addresses. On an intranet, specify the organizational domain name. If your internal DNS uses no MX records, specify the name of the intranet gateway host instead.
 
--**mynetworks**
+- **mynetworks**
   - The list of "trusted" remote SMTP clients that have more privileges than "strangers".
 
 - **inet_interfaces**
