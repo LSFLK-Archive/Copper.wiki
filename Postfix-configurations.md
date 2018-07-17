@@ -1,4 +1,4 @@
-Most of the configurations of the postfix are included in **main.cf** and **master.cf** files (/etc/postfix/). These files are the main configuration files of Postfix. Configurations are already commented in the mentioned files and you can uncomment or add necessary configurations in order to your requirement. 
+Most of the configurations of the postfix are included in **main.cf** and **master.cf** files (/etc/postfix/). These files are the main configuration files of Postfix. Configurations are already commented in the mentioned files when installing postfix. You can uncomment or add necessary configurations in order to your requirement. 
 
 ## main.cf
 This configuration file specifies a very small subset of all parameters that control the operations of Postfix mail system. Initially, they are left with initial values. 
