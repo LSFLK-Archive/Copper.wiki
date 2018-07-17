@@ -1,6 +1,6 @@
 Most of the configurations of the postfix are included in **main.cf** and **master.cf** files (/etc/postfix/). These files are the main configuration files of Postfix. Configurations are already commented in the mentioned files when installing postfix. You can uncomment or add necessary configurations in order to your requirement. 
 
-## main.cf
+# main.cf
 This configuration file specifies a very small subset of all parameters that control the operations of Postfix mail system. Initially, they are left with initial values. 
 
 - **compatibility_level** 
@@ -114,3 +114,14 @@ Proceed as if the mail filter was not present)
 
 - **milter_mail_macros**
   - The macros that are sent to Milter (mail filter) applications after the SMTP MAIL FROM command. 
+
+# master.cf
+
+The  Postfix  mail  system  is  implemented by small number of (mostly) client commands that are invoked by users, and by a larger number of services that run in the background. Postfix services are implemented by daemon processes. They run in the background under control of the master process. The Postfix master daemon launches all of the other Postfix services as they are needed. The various services, and how they are run, are specified in the **master.cf** file.
+
+There is a unique way to initialize a service in this file. It has **table** like a structure to do so. This structure has mandatory parameters and all the parameters must be define when entering a service or else a **dash (-)** in the related column indicates the default setting for that column. Some default values come from parameters in **main.cf** file.
+
+Columns of the structure is like below.
+
+| service | type |  private | unpriv |  chroot |  wakeup |  maxproc | command |
+| ------ | --- | --- | --- | --- | --- | --- | --- |
