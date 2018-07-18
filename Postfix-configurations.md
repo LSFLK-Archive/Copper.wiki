@@ -1,4 +1,4 @@
-Most of the configurations of the postfix are included in **main.cf** and **master.cf** files (/etc/postfix/). These files are the main configuration files of Postfix. Configurations are already commented in the mentioned files when installing postfix. You can uncomment or add necessary configurations in order to your requirement. 
+Most of the configurations of the [postfix](http://www.postfix.org/) are included in **main.cf** and **master.cf** files (/etc/postfix/). These files are the main configuration files of Postfix. Configurations are already commented in the mentioned files when installing postfix. You can uncomment or add necessary configurations in order to your requirement. 
 
 # main.cf
 This configuration file specifies a very small subset of all parameters that control the operations of Postfix mail system. Initially, they are left with initial values. 
@@ -125,3 +125,18 @@ Columns of the structure is like below.
 
 | service | type |  private | unpriv |  chroot |  wakeup |  maxproc | command |
 | ------ | --- | --- | --- | --- | --- | --- | --- |
+
+Here you may find a sample "master.cf" configuration and explanation.
+
+| smtp    |   inet | n  |     -    |   n    |   -    |   -   |    smtpd |
+| ------ | --- | --- | --- | --- | --- | --- | --- |
+
+* **service** - smtp (The name of the component. )
+* **type** - inet (Valid transport types are inet , unix, and fifo. Each of these indicates a method of communication for this service)
+* **private** - n (Access to some components is restricted to the Postfix system itself. This column is marked with a y for private access (the default) or an n for public access. inet components must be marked n for public access, since network sockets are necessarily available to other processes)
+* **unpriv** - Postfix components run with the least amount of privilege required to accomplish their tasks. They set their identity to that of the unprivileged account specified by the mail_owner parameter. The default installation uses postfix. The default value of y for this column indicates that the service runs under the normal unprivileged account. Services that require root privileges are marked with n.
+* **chroot** - Many components can be chrooted for additional security. The chroot location is specified in the queue_directory parameter in main.cf. The default is for a service to run in a chroot environment; however, the normal installation marks all components with an n so they are not chrooted when they run. Chrooting a service adds a level of complexity that you should thoroughly understand before taking advantage of the added security.
+* **wakeup** - Some components require a wake-up timer to kick them into action at the specified interval. The pickup daemon is one example. At its default setting of 60 seconds, the master daemon wakes it up every minute to see if any new messages have arrived in the maildrop queue. The other services that require a wake-up are the qmgr and flush daemons. A question mark character (?) can be added at the end of the time to indicate that a wake-up event should be sent only if the component is being used. A 0 for the time interval indicates that no wake-up is required. The default is 0, since only the three components mentioned require a wake-up. The values as they are set in the Postfix distribution should work for almost all situations. Other services should not have wakeup enabled.
+* **maxproc** - Limits the number of processes that can be invoked simultaneously. If unspecified here, the value comes from the parameter default_process_limit in main.cf, which is set to 100 by default. A setting of 0 means no process limit. You may want to adjust maxproc settings if you run Postfix on a system with limited resources or you want to optimize different aspects of the system.
+* **command** - The actual command used to execute a service is listed in the final column. The command is specified with no path information, because it is expected to be in the Postfix daemon directory specified by the daemon_directory parameter in main.cf. By default the directory is /usr/libexec/postfix. All of the Postfix commands can be specified with one or more -v options to turn on increasingly more verbose logging information, which can be helpful if you must troubleshoot a problem. You can also enable information for a debugging program with the -D option. 
+
