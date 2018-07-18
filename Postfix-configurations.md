@@ -140,3 +140,10 @@ Here you may find a sample "master.cf" configuration and explanation.
 * **maxproc** - Limits the number of processes that can be invoked simultaneously. If unspecified here, the value comes from the parameter default_process_limit in main.cf, which is set to 100 by default. A setting of 0 means no process limit. You may want to adjust maxproc settings if you run Postfix on a system with limited resources or you want to optimize different aspects of the system.
 * **command** - The actual command used to execute a service is listed in the final column. The command is specified with no path information, because it is expected to be in the Postfix daemon directory specified by the daemon_directory parameter in main.cf. By default the directory is /usr/libexec/postfix. All of the Postfix commands can be specified with one or more -v options to turn on increasingly more verbose logging information, which can be helpful if you must troubleshoot a problem. You can also enable information for a debugging program with the -D option. 
 
+# Postfix, OpenLDAP
+
+User must be authenticated, before send an email. Postfix managed the mail sending part, but the user management is done bu OpenLDAP. Therefore there must be a mapping between postfix and OpenLDAP. For that we used some ldap queries. Those are saved in below files. (/etc/postfix/ldap/)
+
+* **ldap-virtual-mailbox-domains.cf:** LDAP query to find which domains we accept mail for.
+* **ldap-virtual-mailbox-maps.cf :** LDAP query to find which email addresses we accept mail for.
+* **ldap-virtual-mailbox-alias-maps.cfL :** LDAP query to find a user's email aliases.
