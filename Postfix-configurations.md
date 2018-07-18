@@ -142,7 +142,7 @@ Here you may find a sample "master.cf" configuration and explanation.
 
 # Postfix, OpenLDAP
 
-User must be authenticated, before send an email. Postfix managed the mail sending part, but the user management is done bu OpenLDAP. Therefore there must be a mapping between postfix and OpenLDAP. For that we used some ldap queries. Those are saved in below files. (/etc/postfix/ldap/)
+User must be authenticated, before send an email. Postfix managed the mail sending part, but the user management is done by OpenLDAP. Therefore there must be a mapping between postfix and OpenLDAP. For that we used some ldap queries. Those are saved in below files. (/etc/postfix/ldap/)
 
 * **ldap-virtual-mailbox-domains.cf:** LDAP query to find which domains we accept mail for.
 * **ldap-virtual-mailbox-maps.cf :** LDAP query to find which email addresses we accept mail for.
