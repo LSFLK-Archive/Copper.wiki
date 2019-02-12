@@ -54,6 +54,3 @@ Main dovecot-ldap configuration file.
 * **debug_level**
 
     LDAP library debug level. How deep should debug and logging process work.
-
-
-[dov](#dovecotconf)
