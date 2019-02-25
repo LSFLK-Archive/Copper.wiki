@@ -1,0 +1,1 @@
+Copper Generic Agent Model
