@@ -1,7 +1,6 @@
 ## Alerts
 
-
-
+We found three types of alerts in Copper system and which party should receive them.
 
 
 
