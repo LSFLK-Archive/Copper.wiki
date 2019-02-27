@@ -6,11 +6,11 @@ We found three types of alerts in Copper system and which party should receive t
 ![](https://github.com/LSFLK/Copper/blob/master/copper-docs/alerts_types.png)
 
 
-First type of alerts **(System alerts/liveness)**: Which directs to the Cu hub and Sys admin would be handled by [Prometheus](https://prometheus.io) based alert manager. 
+**System/liveness/deployment alerts** : Which directs to the Cu hub and Sys admin would be handled by [Prometheus](https://prometheus.io) based alert manager. 
 
-Second type of alerts: 
+**User activities/system behaviors alerts**: 
 
-Third type of alerts: 
+**User's activities**:
 
 
 ## Alert manager: Prometheus based design.  
