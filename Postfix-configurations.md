@@ -116,7 +116,18 @@ This configuration file specifies a very small subset of all parameters that con
 
 - **virtual_transport**
 
-    The default mail delivery transport and next-hop destination for final delivery to domains listed with $virtual_mailbox_domains.
+ The default mail delivery transport and next-hop destination for final delivery to domains listed with    $virtual_mailbox_domains.
+Ex:
+$virtual_transport = dovecot
+master.cf modification you mention is required only for non lmtp postfix's configuration
+
+$virtual_transport = lmtp:unix:...
+The two remaining postfix configurations merely use slightly different LMTP socket name. They require modification of dovecot's configuration . 
+deliver mail for virtual users to Dovecot's LMTP socket
+$virtual_transport = lmtp:unix:private/dovecot-lmtp
+The Local Mail Transfer Protocol (LMTP) is a derivative of ESMTP, the extension of the Simple Mail Transfer Protocol (SMTP). It is defined in RFC 2033.[1] LMTP is designed as an alternative to normal SMTP for situations where the receiving side does not have a mail queue, such as a mail storage server acting as a Mail Delivery Agent (MDA). 
+
+   
 
 - **virtual_mailbox_domains**
 
