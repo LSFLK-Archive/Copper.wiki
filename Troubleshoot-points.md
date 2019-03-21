@@ -2,7 +2,7 @@
 
 Even though it is possible to send messages using port 25 configuration, it is not possible to send email with TLS activated port 587.
 
-### How to Test it command line.
+###Step 1 How to Test it command line (simulate the issue).
 ```
 root@email-b6c7d4c7f-5t87l:/var/log# openssl s_client -connect email:587 -starttls smtp
 CONNECTED(00000003)
@@ -19,33 +19,6 @@ Certificate chain
 Server certificate
 -----BEGIN CERTIFICATE-----
 MIIFrDCCA5SgAwIBAgIJAN+f6wFnoARaMA0GCSqGSIb3DQEBCwUAMGsxCzAJBgNV
-BAYTAlVTMQ8wDQYDVQQIDAZPcmVnb24xETAPBgNVBAcMCFBvcnRsYW5kMQwwCgYD
-VQQKDANsc2YxDDAKBgNVBAsMA09yZzEcMBoGA1UEAwwTbWFpbC5jb3BwZXIudGVz
-dC5sazAeFw0xOTAzMjEwODA3NDZaFw0yMDAzMjAwODA3NDZaMGsxCzAJBgNVBAYT
-AlVTMQ8wDQYDVQQIDAZPcmVnb24xETAPBgNVBAcMCFBvcnRsYW5kMQwwCgYDVQQK
-DANsc2YxDDAKBgNVBAsMA09yZzEcMBoGA1UEAwwTbWFpbC5jb3BwZXIudGVzdC5s
-azCCAiIwDQYJKoZIhvcNAQEBBQADggIPADCCAgoCggIBALVwvL82WL89Plo/sZNG
-R+5/Oe3WS4dSfLi8PWxbVEa2MMLqo7if/bGA6LaL4dn8L3NKfxEfEhv6Mv+GIwOu
-pLu9fgW5Z9zT12OjGLQFrSYo/UukM8/Qm+T6vTDm/VtAQYPtJbDej8L++CXKBi7I
-uBaWE7etHPggjj/tV6xLzOsGQpIUdHvGkvhMXh69123wyzU+qp2JA6+7viQ62w2W
-YDQbFWavQgLZWDA+/0QA0a9pGCKiLxG783XqZwd38G2m50pMjoC4N+2/PyJQ6Gsz
-yHXtrOJni0atGZ5BZfUakjLOWg6N8IMTmP9g3g1BJ2a3bwnmTOSpC2/4mxbNoaRG
-jltlvxHXCcSGBLeOn8tHNzVblXGF1biKCODy0MyGoWrgJVXV5zEb4HTP7FWF+nxq
-4aHoNNxPla2DrGIbNKzLfnrzHREF4hGj87V2IaEJD5w5JJxLnb/5wVFx5/cInJG+
-eN28FgvAuQCymc4yi62c3GG+RzggxWq9CaMw/OxqMJQH4kNPZfJMBBGX8JV8gQyu
-SKVyKrqj88iW0DGnc+AXT7G50IQA/tvxAw4UolaQjC2Eek/T27wFmi0Ov7tT5LtU
-g7IlxzZiu8cMiaFYGO4Kg0sGbnju0tw2IanVwCUaP0KTt6UTJbEIU95wDZYtIiSi
-5ICZaRulmzHELM1WKo392Y//AgMBAAGjUzBRMB0GA1UdDgQWBBQ1SbCoBL8feufX
-1F2mhdMcGnG5UDAfBgNVHSMEGDAWgBQ1SbCoBL8feufX1F2mhdMcGnG5UDAPBgNV
-HRMBAf8EBTADAQH/MA0GCSqGSIb3DQEBCwUAA4ICAQAeZmhL6UshpDFuA0/Pymn8
-Iy+ZOtV3CCor7FqqcWTBi7PtI0VLssS9ppgtsfYBOCXlj5XsAqN8Vz/cK9aMk87E
-XnqQ/6rw0iptJlKsyVYtPSb2o0gFmqtu+nT7sPYkPI1jfTgGOijTi0Z8OrsbSf5z
-2r7vIin/2tf+b2rmCxslr2B06WKIy666Qus1FFpPSmecPRg8IfzBIS8NumY/mVYT
-23A47rjRkD93/nEn4ISWNpjC0++5UQxrnaxI0cCP7+5axAX9EZmNP0gIn8sex85d
-Zebny6wAqSrQRNkcrnBYDyDpqpUL3VmAoHYQ4ikeXmheSzJwaXPszRRbl9l7VDKv
-MUR7S5+XuZssEvdRToDPRz0AqyNfj4O8DfEUnIUqXnmfgxTZ7jHtCn+Qvp6ELyDg
-H3PddLtSyk/RloPVl1CTagG/+16sgOqZgOxNV23UMWytYbHhN/43/N1gd76ZEb+A
-UDJTsI2692Kcdq21Nbn95hAgYRh1V16xNkx+2OO44z6tNTSekRZu7N9Gj4eX2Ra5
 1kcNTDFiDeY0F8m/L4C9wUyYA5Ebi5tJGc/Gz4AcAFcgF1Kxt9I3//rQl8Kp0X6D
 djw8jiiXJMI82MGgUvJqYvYzAXwYin7aed+7PDkbC7hljlnJXEsnAMBROvQ++zHX
 1dAf5AxeMj+YDFm6kiX/lg==
@@ -106,7 +79,13 @@ root@email-b6c7d4c7f-5t87l:/var/log#
 
 ```
 
-### Check the postfix log file
+### Step 2 Check the submission port.
+
+```
+grep submission /etc/services
+```
+
+### Step 3 Check the postfix log file
 ```
 
 Mar 21 08:47:22 email-b6c7d4c7f-5t87l postfix/submission/smtpd[395]: connect from unknown[10.1.7.188]
@@ -119,7 +98,7 @@ Mar 21 08:50:42 email-b6c7d4c7f-5t87l postfix/anvil[398]: statistics: max cache 
 
 ```
 
-### check the dovecot log file
+###Step 4 check the dovecot log file
 
 ```
 
@@ -130,6 +109,10 @@ Mar 21 08:50:02 auth: Error: ldap_free_connection 1 1
 Mar 21 08:50:02 auth: Error: ldap_send_unbind
 Mar 21 08:50:02 auth: Error: ldap_free_connection: actually freed
 ```
+
+### Step 5
+According to observation looks like postfix has rejected client requests when comes from the port 587.
+
 
 
 ***
