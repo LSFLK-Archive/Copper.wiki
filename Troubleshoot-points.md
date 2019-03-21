@@ -2,7 +2,7 @@
 
 Even though it is possible to send messages using port 25 configuration, it is not possible to send email with TLS activated port 587.
 
-###Step 1 How to Test it command line (simulate the issue).
+### Step 1 How to Test it command line (simulate the issue).
 ```
 root@email-b6c7d4c7f-5t87l:/var/log# openssl s_client -connect email:587 -starttls smtp
 CONNECTED(00000003)
@@ -98,7 +98,7 @@ Mar 21 08:50:42 email-b6c7d4c7f-5t87l postfix/anvil[398]: statistics: max cache 
 
 ```
 
-###Step 4 check the dovecot log file
+### Step 4 check the dovecot log file
 
 ```
 
@@ -112,7 +112,15 @@ Mar 21 08:50:02 auth: Error: ldap_free_connection: actually freed
 
 ### Step 5
 According to observation looks like postfix has rejected client requests when comes from the port 587.
-
+Then checked the submission has enabled in master.cf file. It should have following configuration.
+```
+submission inet n       -       n       -       -       smtpd
+  -o syslog_name=postfix/submission
+  -o smtpd_tls_security_level=encrypt
+  -o smtpd_sasl_auth_enable=yes
+  -o smtpd_client_restrictions=permit_sasl_authenticated,reject
+  -o milter_macro_daemon_name=ORIGINATING
+```
 
 
 ***
