@@ -122,5 +122,35 @@ submission inet n       -       n       -       -       smtpd
   -o milter_macro_daemon_name=ORIGINATING
 ```
 
+### Step 5
+Now checked mail sending with port number 25.
+```
+openssl s_client -connect email:25 -starttls smtp
+
+    0090 - a1 d2 a7 4d e8 ed 1f 79-b7 8c ba a9 a3 0f 7a 2c   ...M...y......z,
+    00a0 - 67 2b af f8 44 fc 61 c2-7f a9 7f 79 af fa e7      g+..D.a....y...
+    00b0 - <SPACES/NULS>
+
+    Start Time: 1553160437
+    Timeout   : 7200 (sec)
+    Verify return code: 18 (self signed certificate)
+    Extended master secret: yes
+---
+250 SMTPUTF8
+mail from:test@copper.test.lk
+250 2.1.0 Ok
+rcpt to:test@copper.test.lk
+250 2.1.5 Ok
+data
+354 End data with <CR><LF>.<CR><LF>
+subject:Test from 25
+body:test form 25
+.
+250 2.0.0 Ok: queued as A8C1C3812E0
+```
+
+It was also success. Then it is clear issue comes only when sending mail using port number 587.
+
+### 
 
 ***
