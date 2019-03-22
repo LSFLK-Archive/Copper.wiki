@@ -151,6 +151,9 @@ body:test form 25
 
 It was also success. Then it is clear issue comes only when sending mail using port number 587.
 
-### 
+### check the submission port
+
+```
+grep submission /etc/services
 
 ***
