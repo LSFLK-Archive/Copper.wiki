@@ -155,5 +155,11 @@ It was also success. Then it is clear issue comes only when sending mail using p
 
 ```
 grep submission /etc/services
+```
+
+### Email related issues and solutions.
+```
+https://support.plesk.com/hc/en-us/sections/115000422433-Mail
+```
 
 ***
