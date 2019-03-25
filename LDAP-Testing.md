@@ -75,6 +75,35 @@ To search for all entries that are not organizational unit entries, we could use
 
 `"(!(ou=*)"`
 
+***
+
+# TLS Enabled email server Testing.
+
+Reff :https://medium.com/@tharangarajapaksha/openldap-configuration-for-email-f76efe6531f9
 
 
+Check anonymous binding in TLS enabled with ldap server from the server
 
+```
+$ ldapwhoami -H ldap:// -x -ZZ
+
+anonymous
+
+```
+
+Search with admin user privileges and ldap simple bind and admin user name is : admin, password : admin.
+
+
+```
+ldapsearch -H ldap:// -x -D "cn=admin,dc=copper,dc=test,dc=lk" -w admin -b "ou=users,dc=copper,dc=test,dc=lk"
+
+```
+
+Search the DIT with the user privileges in simple bind use is : test and password is coppermail@lsf.
+
+```
+ldapsearch -H ldap:// -x -D "uid=test,ou=Users,dc=copper,dc=test,dc=lk" -w coppermail@lsf -b "uid=test,ou=Users,dc=copper,dc=test,dc=lk"
+
+```
+
+If all above steps are successful then TLS is successfully enabled in LDAP server.
