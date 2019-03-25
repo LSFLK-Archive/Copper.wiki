@@ -97,6 +97,10 @@ Search with admin user privileges and ldap simple bind and admin user name is : 
 ```
 ldapsearch -H ldap:// -x -D "cn=admin,dc=copper,dc=test,dc=lk" -w admin -b "ou=users,dc=copper,dc=test,dc=lk"
 
+Search from remote machines
+
+
+ldapsearch -H ldap://<server ip or name> -x -D "cn=admin,dc=copper,dc=test,dc=lk" -w admin -b "ou=users,dc=copper,dc=test,dc=lk"
 ```
 
 Search the DIT with the user privileges in simple bind use is : test and password is coppermail@lsf.
