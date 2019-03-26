@@ -111,3 +111,32 @@ ldapsearch -H ldap:// -x -D "uid=test,ou=Users,dc=copper,dc=test,dc=lk" -w coppe
 ```
 
 If all above steps are successful then TLS is successfully enabled in LDAP server.
+
+Certificate generation for postfix ldap xls enableing
+
+
+### Creating a root key.
+
+```
+openssl genrsa -des3 -out rootCA.key 4096
+For without password
+openssl genrsa  -out rootCA.key 4096
+```
+
+### Create a self signed root certificate
+```
+openssl req -x509 -new -nodes -key rootCA.key -sha256 -days 1024 -out rootCA.crt
+
+Do above with configuration automation
+
+openssl req -x509 -new -nodes -key rootCA.key -sha256 -days 1024 -subj "/C=LK/ST=western/O=lsf, Inc./CN=local.com" -out rootCA.crt
+
+Updating Root CA in the local machine
+
+mkdir /usr/local/share/ca-certificates/extra
+cp rootCA.crt /usr/local/share/ca-certificates/extra/rootCA.crt
+update-ca-certificates
+
+```
+
+### 
