@@ -11,7 +11,8 @@ Ultimately, both solutions can work, but in my opinion Elasticsearch will requir
 
 ## ELK vs Prometheus
 
-``` One problem with trying to use ELK/elasticsearch to monitor metrics that it wasn't designed as a TSDB (time series database)? Which is precisely what Prometheus, influxDB, Graphite, etc are built for. The end result being far better use of storage and scalability to handle millions of time series on less hardware. Unless that has changed? 
+```
+One problem with trying to use ELK/elasticsearch to monitor metrics that it wasn't designed as a TSDB (time series database)? Which is precisely what Prometheus, influxDB, Graphite, etc are built for. The end result being far better use of storage and scalability to handle millions of time series on less hardware. Unless that has changed? 
 ```
 ```
 ELK can be a good choice for small scale metric collection when you already have ELK in place. 
