@@ -9,6 +9,11 @@ Prometheus, on the other hand, is designed to be used for monitoring. And along 
 
 Ultimately, both solutions can work, but in my opinion Elasticsearch will require more work and more upkeep (we found that ES clusters are a pain to maintain - but that depends on the amount of data you'll have).
 
+## ELK vs Prometheus
+
+``` One problem with trying to use ELK/elasticsearch to monitor metrics that it wasn't designed as a TSDB (time series database)? Which is precisely what Prometheus, influxDB, Graphite, etc are built for. The end result being far better use of storage and scalability to handle millions of time series on less hardware. Unless that has changed? ELK can be a good choice for small scale metric collection when you already have ELK in place.
+Another reason I don't think ELK can replace Prometheus currently is service discovery. Prometheus ties into service discovery systems (dns, consul, Specially kubernetes, Marathon, etc). This is important in a microservice/container based environment where everything is distributed and dynamic. This is one of the reasons Prometheus was designed at SoundCloud as even other TSDB solutions don't provide this.
+
 
 ### Kibana
 
