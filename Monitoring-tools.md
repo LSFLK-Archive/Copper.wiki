@@ -60,7 +60,8 @@ A key difference between Kibana and Grafana is alerts. Since version 4.x, Grafan
 A key difference between Kibana and Grafana is alerts. Since version 4.x, Grafana ships with a built-in alerting engine that allows users to attach conditional rules to dashboard panels that result in triggered alerts to a notification endpoint of your choice (e.g. email, Slack, PagerDuty, custom webhooks). Kibana does not come with an out-of-the-box alerting capability. To add alerting to Kibana users can either opt for a hosted ELK Stack such as Logz.io, implement ElastAlert or use X-Pack. 
 
 
-ELK deployment in Kubernetes
+## ELK deployment in Kubernetes
+
 `Ref : https://hackernoon.com/deployment-of-full-scale-elk-stack-to-kubernetes-6f38f6c57c55`
 
 
