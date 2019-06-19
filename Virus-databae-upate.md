@@ -1,8 +1,8 @@
-Clam AV upate automatically
+##Clam AV upate automatically
 [Basic guide](https://askubuntu.com/questions/114000/how-to-update-clamav-definitions-database)
 
 <P>
-
+Clamav database regular update is very important for the security prepose of the system. So there is a cron job to update it daily. How it works is described in this page.
 
 </P>
 
@@ -63,11 +63,19 @@ Wed Jun 19 09:03:40 2019 -> WARNING: Clamd was NOT notified: Can't connect to cl
 root@email:/var/log/clamav# 
 ```
 
-How to enable virus update to work daily.
+### How to enable virus update to work daily.
 
+Now you need to modify the crontab for the root user.
 
+``` crontab -e ```
 
+This opens the root crontab file in the nano text editor. Add the following line 
 
+```57 08 * * * freshclam```
+
+### How to do above steps from one command line.
+
+```crontab -l | { cat; echo "57 08 * * * freshclam"; } | crontab -```
 
 ***
 
