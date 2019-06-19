@@ -6,7 +6,7 @@ Clamav database regular update is very important for the security prepose of the
 
 </P>
 
-clamav can be updated by following command.
+### Clamav can be updated by following command.
 
 ```freshcalam```
 
@@ -32,6 +32,7 @@ Wed Jun 19 09:03:40 2019 -> ^Clamd was NOT notified: Can't connect to clamd thro
 root@email:/# 
 ```
 
+### Check whether clamav virus database updated
 Once the process completed you may check the log file in following location.
 
 ```
