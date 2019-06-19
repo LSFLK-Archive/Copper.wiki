@@ -77,6 +77,15 @@ This opens the root crontab file in the nano text editor. Add the following line
 
 ```crontab -l | { cat; echo "57 08 * * * freshclam"; } | crontab -```
 
+### Clamav also has it's own configuration to set daily update times.
+
+```
+vim /etc/clamav/freshclam.conf
+Checks 24
+##Notify clamd to reload it self
+NotifyClamd /etc/clamav/clamd.conf
+```
+
 ***
 
 
