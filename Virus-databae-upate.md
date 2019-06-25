@@ -92,3 +92,4 @@ NotifyClamd /etc/clamav/clamd.conf
 
 Cron Task : [Create Cron task](https://www.liquidweb.com/kb/create-a-cron-task-in-ubuntu-16-04/)
 [Cron job pattern](https://www.cyberciti.biz/faq/how-do-i-add-jobs-to-cron-under-linux-or-unix-oses/)
+[cron tab practice](https://linuxhint.com/run_cron_job_every_minute/)
