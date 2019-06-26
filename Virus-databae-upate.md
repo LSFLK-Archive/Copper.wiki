@@ -78,6 +78,36 @@ This opens the root crontab file in the nano text editor. Add the following line
 
 ```crontab -l | { cat; echo "57 08 * * * freshclam"; } | crontab -```
 
+### Running a shell script when to run freshclam command every 24 hours
+
+```crontab -l | { cat; echo "* * * * * sh /etc/clamav/timer.sh"; } | crontab -```
+
+### How to start crontab again after edit it in ubuntu
+
+```service cron start```
+
+### Sample shell script to do login also when freshclam run using timer.sh
+
+First you should have create the copper.log file for nano /var/log/copper.log
+
+```
+#!/bin/bash
+HOME=/var/log
+OUTPUT="${HOME}/copper.log"
+ERROR="${HOME}/copper.err"
+date >> /var/log/timer.log
+freshclam >> $OUTPUT 2>&1
+exit 0
+
+```
+
+exit command in linux is used to exit the shell where it is currently running. It takes one more parameter as [N] and exits the shell with a return of status N. If n is not provided, then it simply returns the status of last command that is executed.
+After pressing enter, the terminal window will close and return a status of n. Return status is important because sometimes they can be mapped to tell error, warnings and notifications. For example generally, return status –
+“0” means the program has executed successfully.
+“1” means the program has minnor errors. 
+
+
+
 ### Clamav also has it's own configuration to set daily update times.
 
 ```
@@ -85,6 +115,7 @@ vim /etc/clamav/freshclam.conf
 Checks 24
 ##Notify clamd to reload it self
 NotifyClamd /etc/clamav/clamd.conf
+
 ```
 
 ***
