@@ -107,6 +107,31 @@ After pressing enter, the terminal window will close and return a status of n. R
 “1” means the program has minnor errors. 
 
 
+### Making Sure the Last Job Finished Running Before Running the Job Again:
+
+For this to work, you can create a temporary file just after the job starts and remove it just before it finishes. Then you can check whether the temporary file exists before starting the job. If it does, you can exit out of the job and run the job only when the temporary file is unavailable.
+
+This simple script does just that.
+```
+#!/bin/bash
+HOME=/var/log
+OUTPUT="${HOME}/copperclamav.log"
+ERROR="${HOME}/copper.err"
+PID="/bin/init_clamav.pid"
+
+if [ -f "$PID" ]
+then
+   exit 1
+fi
+touch $PID
+freshclam >> $OUTPUT 2>&1
+
+rm $PID
+
+exit 0
+
+```
+
 
 ### Clamav also has it's own configuration to set daily update times.
 
@@ -122,5 +147,8 @@ NotifyClamd /etc/clamav/clamd.conf
 
 
 Cron Task : [Create Cron task](https://www.liquidweb.com/kb/create-a-cron-task-in-ubuntu-16-04/)
+
 [Cron job pattern](https://www.cyberciti.biz/faq/how-do-i-add-jobs-to-cron-under-linux-or-unix-oses/)
+
 [cron tab practice](https://linuxhint.com/run_cron_job_every_minute/)
+
