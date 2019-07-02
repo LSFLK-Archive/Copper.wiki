@@ -207,12 +207,26 @@ Tue Jul  2 05:00:03 2019 -> main.cvd is up to date (version: 58, sigs: 4566249, 
 
 ```
 
-If you find that logs are not created then simply execute following command to restart the cronjob.
+If you find that logs are not created then simply execute following command to check and  restart the cronjob.
+
+
+If you want to check the crontab use bellow command.
+
+```
+crontab -e
+```
+
+Crontab content should be
+
+```
+*/50 * * * * sh /bin/init_clamav.sh
+```
+
+Restart the cron jobs.
 
 ```
 service cron start
 ```
-
 
 
 Cron Task : [Create Cron task](https://www.liquidweb.com/kb/create-a-cron-task-in-ubuntu-16-04/)
