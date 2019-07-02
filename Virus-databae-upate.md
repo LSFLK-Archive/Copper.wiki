@@ -189,6 +189,24 @@ crontab -l | { cat; echo '*/50 * * * * sh /bin/init_clamav.sh'; } | crontab -
 Further while running log file will be created in the "/var/log/copperclamav.log" .
 Check it and verify that main.cvd file is up to date.
 
+
+```
+nano /var/log/copperclamav.log 
+
+
+Tue Jul  2 04:50:03 2019 -> DON'T PANIC! Read https://www.clamav.net/documents/upgrading-clamavilder: sigmgr)
+Tue Jul  2 04:50:03 2019 -> main.cvd is up to date (version: 58, sigs: 4566249, f-level: 60, builder: sigmgr)
+Tue Jul  2 04:50:04 2019 -> Downloading daily.cvd [100%]d at Tue Jul  2 04:00:03 2019ing-clamavilder: sigmgr)
+Tue Jul  2 04:54:53 2019 -> !Database load killed by signal 9ATED!igs: 4566249, f-level: 60, builder: sigmgr)
+Tue Jul  2 04:54:53 2019 -> !Failed to load new databasemmended version: 0.101.2 2019ing-clamavilder: sigmgr)
+Tue Jul  2 05:00:03 2019 -> ClamAV update process started at Tue Jul  2 05:00:03 2019ing-clamavilder: sigmgr)
+Tue Jul  2 05:00:03 2019 -> ^Your ClamAV installation is OUTDATED!igs: 4566249, f-level: 60, builder: sigmgr)
+Tue Jul  2 05:00:03 2019 -> ^Local version: 0.100.3 Recommended version: 0.101.2 2019ing-clamavilder: sigmgr)
+Tue Jul  2 05:00:03 2019 -> DON'T PANIC! Read https://www.clamav.net/documents/upgrading-clamavilder: sigmgr)
+Tue Jul  2 05:00:03 2019 -> main.cvd is up to date (version: 58, sigs: 4566249, f-level: 60, builder: sigmgr)
+
+```
+
 If you find that logs are not created then simply execute following command to restart the cronjob.
 
 ```
