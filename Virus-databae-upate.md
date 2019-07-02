@@ -146,9 +146,59 @@ NotifyClamd /etc/clamav/clamd.conf
 ***
 
 
+After above mentioned studies it was configured in the copper email solution in following way.
+
+"init_clamav.sh" shell script prepared and copied in to emailserver image "/bin" directory.
+
+```
+#!/bin/bash
+HOME="/var/log"
+OUTPUT="${HOME}/copperclamav.log"
+ERROR="${HOME}/copper.err"
+PID="/bin/init_clamav.pid"
+
+if [ -f "$PID" ]
+then
+   exit 1
+fi
+touch $PID
+freshclam >> $OUTPUT 2>&1
+
+rm $PID
+
+exit 0
+```
+
+
+In emailserver yaml file command exicuted to run this file as a cronjob.
+
+```
+   lifecycle:
+            postStart:
+              exec:
+                command: ["/bin/sh", "-c", "service rsyslog start 2> /dev/null || true && service postfix start 2> /dev/null || true && service dovecot restart 2> /dev/null || true && service rspamd start 2> /dev/null || true && crontab -l | { cat; echo '*/50 * * * * sh /bin/init_clamav.sh'; } | crontab - 2> /dev/null || true &&  service cron start 2> /dev/null || true"]
+                
+```
+
+According to above exec command it will run for each 50 minutes.
+
+```
+crontab -l | { cat; echo '*/50 * * * * sh /bin/init_clamav.sh'; } | crontab -
+```
+
+Further while running log file will be created in the "/var/log/copperclamav.log" .
+Check it and verify that main.cvd file is up to date.
+
+If you find that logs are not created then simply execute following command to restart the cronjob.
+
+```
+service cron start
+```
+
+
+
 Cron Task : [Create Cron task](https://www.liquidweb.com/kb/create-a-cron-task-in-ubuntu-16-04/)
 
 [Cron job pattern](https://www.cyberciti.biz/faq/how-do-i-add-jobs-to-cron-under-linux-or-unix-oses/)
 
 [cron tab practice](https://linuxhint.com/run_cron_job_every_minute/)
-
