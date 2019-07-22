@@ -53,13 +53,20 @@ if anyof (address :is         "from" "auto-confirm@amazon.com",
 
 I don't believe the sieve script will create any new IMAP folders for you, so be sure to create any folders you need in your mail client first. Now you need to create a symlink so Dovecot knows that this is your "active" script:
 
+```
 ln -s sieve/my_awesome_script.sieve .dovecot.sieve
+```
+
 Make sure your script actually compiles:
 
 sievec .dovecot.sieve
 Finally, make sure everything is still owned by the vmail user:
 
+```
 chown -R vmail:vmail .dovecot.sieve .dovecot.svbin sieve
+
+```
+
 Check your mail log the next time you receive an email to verify that Dovecot didn't have any trouble executing your script. You can get as convoluted as you want with sieve—I've seen some cool setups where people call external shell scripts when certain emails are receieved.
 
 
