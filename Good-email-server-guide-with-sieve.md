@@ -1,4 +1,6 @@
 
+Following link give full detail on email server configurations.
+
 https://www.c0ffee.net/blog/mail-server-guide/
 
 
